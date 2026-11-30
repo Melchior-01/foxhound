@@ -1,0 +1,17 @@
+name: package
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 7281175102a5c5347380e3fb550962dfe6b73986
+      - uses: Swatinem/rust-cache@v2
+      - run: .\scripts\build-launcher.ps1 -Package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foxhound-windows-x64
+          path: |
+            target\foxhound-windows-x64\
+            target\foxhound-windows-x64.zip
